@@ -1,0 +1,11 @@
+{
+  "name": "tidepool-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Beach water-quality readings API for the Tidepool watcher network.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

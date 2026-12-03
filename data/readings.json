@@ -1,0 +1,7 @@
+[
+  { "station": "BP-01", "name": "Bird Rock", "enterococcus": 4, "temperature": 17.8, "read_at": "2026-12-02T08:15:00Z" },
+  { "station": "BP-01", "name": "Bird Rock", "enterococcus": 31, "temperature": 17.9, "read_at": "2026-12-02T14:40:00Z" },
+  { "station": "BP-02", "name": "Sunset Cliffs", "enterococcus": 104, "temperature": 16.4, "read_at": "2026-12-02T09:05:00Z" },
+  { "station": "BP-02", "name": "Sunset Cliffs", "enterococcus": 61, "temperature": 16.9, "read_at": "2026-12-02T15:10:00Z" },
+  { "station": "BP-03", "name": "La Jolla Cove", "enterococcus": 12, "temperature": 18.2, "read_at": "2026-12-02T13:30:00Z" }
+]
