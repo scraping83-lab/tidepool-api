@@ -22,6 +22,8 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v3
@@ -60,4 +62,33 @@ jobs:
             echo "Digest: \`${{ steps.push.outputs.digest }}\`"
             echo "Provenance and SBOM attached by BuildKit."
           } >> "$GITHUB_STEP_SUMMARY"
-        
+  verify:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the provenance attestation
+        run: docker buildx imagetools inspect ${{ env.IMAGE }}@$ {{ needs.build.outputs.digest }} --format '{{ json .Provenance }}' | head -c 400
+      - name: Read the SBOM
+        run: docker buildx imagetools inspect ${{ env.IMAGE }}@$ {{ needs.build.outputs.digest }} --format '{{ json .SBOM }}' | head -c 300
+      - name: Run the image and call the API
+        run: 
+          docker run -d --name api -p 3000:3000 ${{ env.IMAGE }}@${{ needs.build.outputs.digest }} 
+          sleep 2 
+          curl -s localhost:3000/readings/latest
+          echo 
+          docker rm -f api
+          
+          
+      
+
+
+
+
+
+
+
+
+
+      
+      
