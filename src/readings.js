@@ -1,5 +1,5 @@
 // Water-quality readings: state threshold is 70 cfu/100 ml of enterococcus.
-export const THRESHOLD = 70;
+export const THRESHOLD = 7;
 
 export function latest(readings) {
   return [...readings].sort((a, b) => new Date(b.read_at) - new Date(a.read_at))[0];
