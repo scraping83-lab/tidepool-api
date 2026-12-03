@@ -57,7 +57,7 @@ jobs:
             echo '```'
             echo "${{ steps.meta.outputs.tags }}"
             echo '```'
-            echo "Digest: \ `${{ steps.push.outputs.digest }} \`"
+            echo "Digest: \`${{ steps.push.outputs.digest }}\`"
             echo "Provenance and SBOM attached by BuildKit."
           } >> "$GITHUB_STEP_SUMMARY"
         
